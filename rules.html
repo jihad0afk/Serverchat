@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>📜 قواعد الدردشة</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo&display=swap');
+
+  /* خلفية وتنسيق عام */
+  body {
+    font-family: 'Cairo', Arial, sans-serif;
+    direction: rtl;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #f0f0f0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.2s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.12);
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+    max-width: 600px;
+    width: 90%;
+    backdrop-filter: blur(8px);
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 2.4em;
+    margin-bottom: 25px;
+    font-weight: 700;
+    text-shadow: 0 0 5px #00000088;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #e0e0e0;
+  }
+
+  ul li {
+    margin-bottom: 15px;
+    padding-right: 25px;
+    position: relative;
+    cursor: default;
+    transition: color 0.3s ease;
+  }
+  ul li::before {
+    content: "✔";
+    position: absolute;
+    right: 0;
+    color: #ffd54f;
+    font-weight: bold;
+    font-size: 1.3em;
+    top: 2px;
+  }
+  ul li:hover {
+    color: #fff176;
+  }
+
+  label {
+    display: block;
+    margin-top: 35px;
+    font-weight: 700;
+    font-size: 1.3em;
+    color: #ffd54f;
+    text-shadow: 0 0 4px #000000bb;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: 14px 18px;
+    margin-top: 12px;
+    font-size: 1.1em;
+    border-radius: 10px;
+    border: none;
+    box-sizing: border-box;
+    outline: none;
+    background: rgba(255,255,255,0.9);
+    color: #222;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: box-shadow 0.3s ease;
+  }
+  input[type="text"]:focus {
+    box-shadow: 0 0 10px #ffd54f;
+  }
+
+  .btn-next {
+    display: block;
+    margin: 35px auto 0 auto;
+    width: 220px;
+    padding: 14px 0;
+    background: linear-gradient(45deg, #ffb300, #f57c00);
+    color: #fff;
+    font-size: 1.2em;
+    font-weight: 700;
+    border: none;
+    border-radius: 50px;
+    box-shadow: 0 6px 15px #f57c0077;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    user-select: none;
+  }
+  .btn-next:hover {
+    background: linear-gradient(45deg, #f57c00, #ffb300);
+    box-shadow: 0 8px 20px #ffb300cc;
+    transform: scale(1.05);
+  }
+  .btn-next:active {
+    transform: scale(0.98);
+  }
+
+  .error {
+    color: #ff5252;
+    margin-top: 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1em;
+    text-shadow: 0 0 4px #000000bb;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h2>📜 قواعد الدردشة</h2>
+    <ul>
+      <li>الاحترام المتبادل بين جميع الأعضاء وعدم الإساءة.</li>
+      <li>عدم استخدام الألفاظ النابية أو الشتائم بأي شكل كان.</li>
+      <li>عدم نشر الروابط الضارة أو الإعلانات المزعجة.</li>
+      <li>الابتعاد عن المواضيع السياسية والدينية الحساسة لتجنب الخلافات.</li>
+      <li>عدم مشاركة معلومات شخصية أو بيانات سرية.</li>
+      <li>الالتزام بالقوانين العامة للموقع وعدم مخالفتها.</li>
+      <li>التعاون مع المشرفين والالتزام بتعليماتهم.</li>
+      <li>عدم نشر محتوى مخالف للأخلاق أو القانون.</li>
+      <li>الامتناع عن المضايقات أو التنمر على الأعضاء.</li>
+      <li>حماية خصوصية الآخرين وعدم مشاركة محادثاتهم بدون إذن.</li>
+    </ul>
+
+    <label for="nickname">اسم المستخدم الذي تريد ظهوره في الشات:</label>
+    <input type="text" id="nickname" placeholder="أدخل اسم المستخدم هنا" autocomplete="off" />
+
+    <div class="error" id="error-msg"></div>
+
+    <button class="btn-next" id="proceed-btn">أوافق وأذهب للدردشة 💬</button>
+  </div>
+
+<script>
+  const nicknameInput = document.getElementById('nickname');
+  const proceedBtn = document.getElementById('proceed-btn');
+  const errorMsg = document.getElementById('error-msg');
+
+  // عرض الاسم المحفوظ سابقًا
+  window.onload = () => {
+    const savedName = localStorage.getItem('chatNickname');
+    if (savedName) {
+      nicknameInput.value = savedName;
+    }
+  };
+
+  proceedBtn.addEventListener('click', () => {
+    const name = nicknameInput.value.trim();
+    if (name === '') {
+      errorMsg.textContent = 'يرجى إدخال اسم مستخدم صالح للمتابعة.';
+      return;
+    }
+    if(name.length < 3 || name.length > 15) {
+      errorMsg.textContent = 'يجب أن يكون اسم المستخدم بين 3 و 15 حرفًا.';
+      return;
+    }
+    // حفظ الاسم في localStorage
+    localStorage.setItem('chatNickname', name);
+    // الانتقال لصفحة الشات مع تأثير اختفاء
+    document.body.style.opacity = '0';
+    setTimeout(() => {
+      window.location.href = '/chat';
+    }, 700);
+  });
+</script>
+</body>
+</html>

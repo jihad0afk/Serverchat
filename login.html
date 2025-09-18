@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <title>تسجيل الدخول</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        form {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 350px;
+            animation: fadeIn 0.8s ease;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+        @keyframes fadeIn { from {opacity: 0; transform: translateY(-20px);} to {opacity: 1; transform: translateY(0);} }
+        .logo { width: 70px; height: 70px; margin-bottom: 15px; }
+        h2 { color: #0072ff; margin-bottom: 25px; font-size: 26px; }
+        .input-group { position: relative; margin-bottom: 20px; }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #90caf9;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .input-group input:focus {
+            border-color: #0072ff;
+            box-shadow: 0 0 8px rgba(0,114,255,0.4);
+        }
+        .message { text-align: center; color: #d32f2f; margin-bottom: 10px; font-weight: bold; min-height: 20px; }
+        input[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #0072ff, #00c6ff);
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s, box-shadow 0.6s ease-in-out;
+        }
+        input[type="submit"].glow {
+            box-shadow: 0 0 8px #00b0ff, 0 0 15px #00b0ff, 0 0 25px #00b0ff, 0 0 40px #00e0ff;
+            animation: pulseGlow 2s infinite;
+        }
+        @keyframes pulseGlow {
+            0%,100% { box-shadow:0 0 8px #00b0ff,0 0 15px #00b0ff,0 0 25px #00b0ff,0 0 40px #00e0ff; }
+            50% { box-shadow:0 0 12px #00e0ff,0 0 25px #00e0ff,0 0 40px #00e0ff,0 0 60px #00e0ff; }
+        }
+        @keyframes shake { 0%,100%{transform:translateX(0);} 20%,60%{transform:translateX(-8px);} 40%,80%{transform:translateX(8px);} }
+        .shake { animation: shake 0.4s ease; border-color:#d32f2f !important; }
+        .visit-count { position: absolute; top: 15px; right: 20px; font-size: 13px; color: #555; }
+        .toggle-password { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); width: 22px; height: 22px; fill: #90a4ae; cursor: pointer; }
+        .toggle-password:hover { fill: #0072ff; }
+        canvas#particleCanvas { position: fixed; top: 0; left: 0; z-index: 1; }
+
+        /* شعار ثلاثي الأبعاد كبير ومائل للوراء وفوق الصندوق */
+        .logo3d {
+            font-size: 70px;
+            font-weight: 900;
+            color: #ffdd57;
+            text-shadow: 
+                1px 1px 0 #000,
+                2px 2px 0 #222,
+                3px 3px 0 #444,
+                4px 4px 0 #666;
+            margin: -140px 0 50px 0; /* يرفع الشعار أعلى الصندوق */
+            transform: rotateX(20deg) rotateY(-15deg);
+            transition: color 0.5s ease, text-shadow 0.5s ease;
+            cursor: pointer;
+            z-index: 15;
+            /* حركة طفيفة مستمرة */
+            animation: floatLogo 3s ease-in-out infinite alternate;
+        }
+
+        .logo3d:hover {
+            color: #ffea85;
+            text-shadow:
+                1px 1px 0 #000,
+                2px 2px 0 #111,
+                3px 3px 0 #333,
+                4px 4px 0 #555,
+                5px 5px 15px #ffdd57;
+        }
+
+        /* حركة الشعار */
+        @keyframes floatLogo {
+            0%   { transform: translateY(0px) rotateX(20deg) rotateY(-15deg); }
+            50%  { transform: translateY(-15px) rotateX(22deg) rotateY(-12deg); }
+            100% { transform: translateY(0px) rotateX(20deg) rotateY(-15deg); }
+        }
+    </style>
+</head>
+<body>
+
+<form method="post" action="/login" autocomplete="off" id="loginForm">
+    <div class="visit-count">عدد الزيارات: {{visit_count}}</div>
+
+    <!-- شعار ثلاثي الأبعاد -->
+    <div class="logo3d">Jihad</div>
+
+    <h2>تسجيل الدخول</h2>
+    <div class="message" id="serverMessage">{{message}}</div>
+    <div class="input-group">
+        <input type="text" name="username" placeholder="اسم المستخدم" required id="username" />
+    </div>
+    <div class="input-group">
+        <input id="password" type="password" name="password" placeholder="كلمة المرور" required />
+        <svg id="togglePassword" class="toggle-password" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7zm0
+            12c-2.8 0-5-2.2-5-5s2.2-5
+            5-5 5 2.2 5 5-2.2 5-5 5z"/>
+            <circle cx="12" cy="12" r="2"/>
+        </svg>
+    </div>
+    <input type="submit" value="دخول" id="submitBtn" />
+</form>
+
+<canvas id="particleCanvas"></canvas>
+
+<script>
+const togglePassword = document.querySelector('#togglePassword');
+const passwordInput = document.querySelector('#password');
+const submitBtn = document.getElementById('submitBtn');
+const usernameInput = document.getElementById('username');
+const serverMessage = document.getElementById('serverMessage');
+
+togglePassword.addEventListener('click', () => {
+    passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+});
+
+function toggleGlow() {
+    if(usernameInput.value.trim() !== '' && passwordInput.value.trim() !== '') {
+        submitBtn.classList.add('glow');
+    } else {
+        submitBtn.classList.remove('glow');
+    }
+}
+usernameInput.addEventListener('input', toggleGlow);
+passwordInput.addEventListener('input', toggleGlow);
+
+window.addEventListener('load', () => {
+    if(serverMessage.textContent.trim() !== '') {
+        shakeInput(usernameInput);
+        shakeInput(passwordInput);
+    }
+});
+function shakeInput(input) {
+    input.classList.add('shake');
+    setTimeout(() => input.classList.remove('shake'), 400);
+}
+
+// ------------- كود الجزيئات -------------
+const canvas = document.getElementById('particleCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let touches = [];
+
+function updateTouches(e) {
+    if(e.target.id === 'particleCanvas'){
+        touches = Array.from(e.touches).map(t => ({x: t.clientX, y: t.clientY}));
+        e.preventDefault();
+    }
+}
+window.addEventListener('touchstart', updateTouches);
+window.addEventListener('touchmove', updateTouches);
+window.addEventListener('touchend', updateTouches);
+
+class Particle {
+    constructor(x,y){
+        this.x = x;
+        this.y = y;
+        this.vx = Math.random()*2-1;
+        this.vy = Math.random()*2-1;
+        this.size = Math.random()*3+1;
+        this.color = `hsl(${Math.random()*360}, 100%, 50%)`;
+    }
+    update(){
+        this.x += this.vx;
+        this.y += this.vy;
+        if(this.x<0 || this.x>canvas.width) this.vx*=-1;
+        if(this.y<0 || this.y>canvas.height) this.vy*=-1;
+        for(const t of touches){
+            const dx = t.x - this.x;
+            const dy = t.y - this.y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist<100){
+                this.vx += dx*0.01;
+                this.vy += dy*0.01;
+            }
+        }
+        this.vx *= 0.99;
+        this.vy *= 0.99;
+    }
+    draw(){
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI*2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+    }
+}
+
+const particles = [];
+for(let i=0;i<300;i++){  
+    particles.push(new Particle(Math.random()*canvas.width, Math.random()*canvas.height));
+}
+
+function animate(){
+    ctx.fillStyle = 'rgba(0,0,0,0.1)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    for(let i=0;i<particles.length;i++){
+        particles[i].update();
+        particles[i].draw();
+        for(let j=i+1;j<particles.length;j++){
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist<100){
+                ctx.beginPath();
+                ctx.moveTo(particles[i].x, particles[i].y);
+                ctx.lineTo(particles[j].x, particles[j].y);
+                ctx.strokeStyle = `hsla(${(dist*3)%360}, 100%, 50%, ${1-dist/100})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+            }
+        }
+    }
+    requestAnimationFrame(animate);
+}
+animate();
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>

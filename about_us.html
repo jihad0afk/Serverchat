@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us - جهاد</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #f0f3f7, #d9e4f5);
+    overflow-x: hidden;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px;
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.1);
+    animation: fadeIn 1.5s ease-in-out;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 48px;
+    color: #1976d2;
+    margin-bottom: 20px;
+    animation: slideDown 1s ease-out;
+  }
+
+  p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 20px;
+    animation: fadeUp 1s ease-out;
+  }
+
+  .highlight {
+    color: #ff9800;
+    font-weight: bold;
+  }
+
+  .button-container {
+    text-align: center;
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 15px 35px;
+    border-radius: 12px;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn:hover {
+    transform: scale(1.05);
+  }
+
+  .btn-instagram {
+    background: #e1306c;
+    color: white;
+  }
+
+  .btn-instagram:hover {
+    background: #c2185b;
+  }
+
+  .btn-chat {
+    background: #1976d2;
+    color: white;
+  }
+
+  .btn-chat:hover {
+    background: #0d47a1;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    0% {opacity: 0;}
+    100% {opacity: 1;}
+  }
+
+  @keyframes slideDown {
+    0% {opacity: 0; transform: translateY(-50px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+
+  @keyframes fadeUp {
+    0% {opacity: 0; transform: translateY(50px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+
+  /* Floating decorative circles */
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float 10s linear infinite;
+  }
+
+  .circle1 { width: 120px; height: 120px; background: #1976d2; top: 10%; left: 5%; }
+  .circle2 { width: 80px; height: 80px; background: #ff9800; top: 50%; left: 80%; }
+  .circle3 { width: 150px; height: 150px; background: #e1306c; top: 80%; left: 20%; }
+
+  @keyframes float {
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-30px);}
+    100% {transform: translateY(0);}
+  }
+
+</style>
+</head>
+<body>
+
+<!-- Floating decorative circles -->
+<div class="circle circle1"></div>
+<div class="circle circle2"></div>
+<div class="circle circle3"></div>
+
+<div class="container">
+  <h1>من نحن</h1>
+  <p>مرحباً بكم في <span class="highlight">موقع الدردشة الخاص بجهاد</span>، حيث نقدم تجربة تفاعلية وممتعة للمستخدمين من جميع الأعمار. نسعى دائماً لتقديم بيئة آمنة وشيقة للمحادثات.</p>
+
+  <p>يتميز موقعنا بخاصية <span class="highlight">شات VIP</span> حيث يمكن للأعضاء المميزين الحصول على مزايا إضافية مثل رسائل ملونة وإطارات مخصصة. هدفنا هو توفير تجربة تفاعلية مبتكرة لكل مستخدم.</p>
+
+  <p>فريقنا ملتزم بجعل التفاعل سهلاً وسلساً، مع مراعاة الخصوصية والأمان. كما نحرص على تطوير ميزات جديدة بشكل دوري لجعل تجربة المستخدم ممتعة ومفيدة.</p>
+
+  <p>إذا كنت ترغب في معرفة المزيد أو التواصل معنا مباشرة، يمكنك استخدام زر التواصل عبر <span class="highlight">إنستغرام</span> أدناه.</p>
+
+  <div class="button-container">
+    <button class="btn btn-instagram" onclick="window.open('https://www.instagram.com/j_i_h_a_d__00?igsh=ajNlbWVuOWsyNnY=', '_blank')">تواصل عبر إنستغرام</button>
+    <button class="btn btn-chat" onclick="window.location.href='/chat'">الرجوع للشات</button>
+  </div>
+</div>
+
+</body>
+</html>

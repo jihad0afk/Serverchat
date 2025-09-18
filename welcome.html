@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <title>مرحبا بك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(135deg, #81d4fa, #4fc3f7);
+            direction: rtl;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #034a6b;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px 50px;
+            border-radius: 20px;
+            box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+            max-width: 600px;
+            width: 100%;
+            overflow-y: auto;
+            max-height: 90vh;
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        p.info {
+            font-size: 18px;
+            margin: 15px 0 20px;
+            color: #0277bd;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #0277bd;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 6px 15px rgba(2,119,189,0.5);
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background-color: #014a75;
+        }
+        .visit-count {
+            margin-top: 25px;
+            font-size: 16px;
+            color: #555;
+        }
+        .icon-arrow {
+            display: inline-block;
+            margin-left: 10px;
+            vertical-align: middle;
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 مبروك، أنت الآن داخل!</h1>
+
+        <p class="info">
+            نرحب بك بحرارة في هذه الصفحة المحمية والتي تم إعدادها خصيصاً لك. نحن نسعى دائماً لتقديم بيئة آمنة ومريحة لجميع المستخدمين. في هذه المرحلة، قبل أن تبدأ الدردشة مع الآخرين، نرجو منك قراءة قواعد الشات بعناية والالتزام بها.
+        </p>
+
+        <p class="info">
+            قواعد الشات ليست فقط تعليمات، بل هي أساس لبناء مجتمع متعاون يحترم الجميع. احترام الأعضاء، الابتعاد عن المواضيع الحساسة، وعدم استخدام الألفاظ النابية، كلها أمور تساعد في خلق جو إيجابي.
+        </p>
+
+        <p class="info">
+            بعد الاطلاع على القواعد، يمكنك الانتقال إلى غرفة الدردشة والمشاركة بحرية مع ضمان بيئة محترمة وآمنة. نحن نقدر تعاونك ونتمنى لك وقتاً ممتعاً ومفيداً.
+        </p>
+
+        <a href="/rules" class="btn">
+            اذهب إلى قواعد الشات
+            <svg class="icon-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                <path d="M10 17l5-5-5-5v10z"/>
+            </svg>
+        </a>
+
+        <div class="visit-count">عدد الزيارات: {{visit_count}}</div>
+    </div>
+</body>
+</html>

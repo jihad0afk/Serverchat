@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<title>📨 الدردشة</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: #fafafa;
+    margin: 0;
+    padding: 0;
+  }
+  .chat-container {
+    width: 600px;
+    margin: 40px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    height: 520px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+  }
+  .messages {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: transparent;
+    color: #222;
+  }
+  .message {
+    position: relative;
+    margin: 8px 0;
+    padding: 10px 15px;
+    border-radius: 15px;
+    max-width: 80%;
+    word-wrap: break-word;
+    cursor: pointer;
+  }
+  .message.own {
+    background-color: #cce4ff;
+    margin-left: auto;
+    text-align: left;
+    border: 1.5px solid #4a90e2;
+  }
+  .message.other {
+    background-color: #f0f0f0;
+    text-align: right;
+  }
+  /* زر الحذف الصغير - أيقونة سلة المهملات */
+  .delete-btn {
+    position: absolute;
+    top: 5px;
+    left: 5px; /* بسبب اتجاه rtl */
+    background: transparent;
+    border: none;
+    font-size: 20px;
+    color: #d32f2f;
+    cursor: pointer;
+    display: none;
+    user-select: none;
+  }
+  form {
+    display: flex;
+    padding: 10px;
+    gap: 10px;
+    background: transparent;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 12px 20px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+    background: rgba(255,255,255,0.8);
+    color: #222;
+    transition: background 0.3s ease;
+  }
+  input[type="text"]:focus {
+    background: rgba(255,255,255,1);
+    outline: none;
+  }
+  button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    color: white;
+  }
+  button:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+  button:disabled {
+    background-color: #a0a0a0;
+    cursor: not-allowed;
+    color: #666;
+  }
+  #send-btn {
+    background-color: #00796b;
+  }
+  #send-btn:hover:not(:disabled) {
+    background-color: #004d40;
+  }
+  #change-bg-btn {
+    margin: 15px auto 5px auto;
+    width: 220px;
+    background-color: #ff6f00;
+  }
+  #logout-btn {
+    margin: 5px auto 5px auto;
+    width: 220px;
+    background-color: #d32f2f;
+  }
+  #logout-btn:hover {
+    background-color: #9a0000;
+  }
+  #game-btn {
+    margin: 5px auto 15px auto;
+    width: 220px;
+    background-color: #1976d2;
+  }
+  #game-btn:hover {
+    background-color: #0d47a1;
+  }
+  #bg-number {
+    text-align: center;
+    font-size: 18px;
+    color: #555;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+  <div class="chat-container" id="chat-container">
+    <div class="messages" id="messages">
+      {{messages}}
+    </div>
+
+    <form method="post" action="/send" autocomplete="off" onsubmit="return validateInput()">
+      <input type="text" id="msg" name="msg" placeholder="اكتب رسالتك هنا..." autocomplete="off" />
+      <button type="submit" id="send-btn" disabled>إرسال</button>
+    </form>
+
+    <button id="change-bg-btn">تغيير الخلفية</button>
+    <button id="game-btn" onclick="goToGame()">لعب الرياضيات</button>
+    <button id="logout-btn">تسجيل الخروج</button>
+    <div id="bg-number">الخلفية رقم 1</div>
+  </div>
+
+<script>
+  const msgInput = document.getElementById('msg');
+  const sendBtn = document.getElementById('send-btn');
+  const chatContainer = document.getElementById('chat-container');
+  const changeBgBtn = document.getElementById('change-bg-btn');
+  const logoutBtn = document.getElementById('logout-btn');
+  const gameBtn = document.getElementById('game-btn');
+  const bgNumber = document.getElementById('bg-number');
+  const messagesDiv = document.getElementById('messages');
+
+  // تفعيل زر الإرسال فقط إذا في نص
+  msgInput.addEventListener('input', () => {
+    sendBtn.disabled = msgInput.value.trim() === '';
+  });
+
+  function validateInput() {
+    if (msgInput.value.trim() === '') {
+      return false;
+    }
+    sendBtn.disabled = true;
+    return true;
+  }
+
+  // قائمة الخلفيات: ألوان، تدرجات، صور ونقوش بسيطة
+  const backgrounds = [
+    '#ffffff',
+    'linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%)',
+    'linear-gradient(45deg, #f3ec78, #af4261)',
+    'url("https://www.transparenttextures.com/patterns/diagmonds-light.png")',
+    'url("https://www.transparenttextures.com/patterns/asfalt-light.png")',
+    'url("https://picsum.photos/id/1015/600/400")',
+    'url("https://picsum.photos/id/1021/600/400")'
+  ];
+  let currentBgIndex = 0;
+
+  // استرجاع الخلفية المحفوظة من التخزين المحلي (localStorage)
+  const savedBgIndex = localStorage.getItem('chatBgIndex');
+  if (savedBgIndex !== null) {
+    currentBgIndex = parseInt(savedBgIndex, 10);
+  }
+
+  function setBackground(index) {
+    const bg = backgrounds[index];
+    if (bg.startsWith('url(') || bg.startsWith('linear-gradient')) {
+      chatContainer.style.backgroundImage = bg;
+      chatContainer.style.backgroundColor = 'transparent';
+    } else {
+      chatContainer.style.backgroundImage = 'none';
+      chatContainer.style.backgroundColor = bg;
+    }
+    bgNumber.textContent = `الخلفية رقم ${index + 1}`;
+    localStorage.setItem('chatBgIndex', index);
+  }
+
+  setBackground(currentBgIndex);
+
+  changeBgBtn.addEventListener('click', () => {
+    currentBgIndex = (currentBgIndex + 1) % backgrounds.length;
+    setBackground(currentBgIndex);
+  });
+
+  logoutBtn.addEventListener('click', () => {
+    document.cookie = 'session_id=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+    window.location.href = '/login';
+  });
+
+  function goToGame() {
+    window.location.href = '/game';
+  }
+
+  // ميزة حذف رسالة عند الضغط المطول
+  let longPressTimer = null;
+  let selectedMessage = null;
+
+  function showDeleteBtn(msgDiv) {
+    if (!msgDiv.querySelector('.delete-btn')) {
+      const delBtn = document.createElement('button');
+      delBtn.classList.add('delete-btn');
+      delBtn.title = 'حذف الرسالة';
+      delBtn.innerHTML = '🗑️'; // أيقونة سلة المهملات
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
+        msgDiv.remove();
+        hideAllDeleteBtns();
+      };
+      msgDiv.appendChild(delBtn);
+      delBtn.style.display = 'block';
+    }
+  }
+
+  function hideAllDeleteBtns() {
+    const deleteButtons = document.querySelectorAll('.delete-btn');
+    deleteButtons.forEach(btn => btn.style.display = 'none');
+  }
+
+  messagesDiv.addEventListener('mousedown', (e) => {
+    if (e.target.classList.contains('message')) {
+      selectedMessage = e.target;
+      longPressTimer = setTimeout(() => {
+        showDeleteBtn(selectedMessage);
+      }, 700);
+    }
+  });
+
+  messagesDiv.addEventListener('mouseup', (e) => {
+    clearTimeout(longPressTimer);
+  });
+
+  messagesDiv.addEventListener('mouseleave', (e) => {
+    clearTimeout(longPressTimer);
+  });
+
+  // إخفاء زر الحذف عند النقر في أي مكان في الشاشة ما عدا زر الحذف نفسه
+  document.body.addEventListener('click', (e) => {
+    if (!e.target.classList.contains('delete-btn')) {
+      hideAllDeleteBtns();
+    }
+  });
+</script>
+</body>
+</html>

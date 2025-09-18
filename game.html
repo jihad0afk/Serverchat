@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>لعبة العمليات الحسابية</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    direction: rtl;
+    background: #f0f4f8;
+    padding: 30px;
+    text-align: center;
+    color: #333;
+  }
+  h1 {
+    color: #00796b;
+    margin-bottom: 20px;
+  }
+  .question {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  input[type="number"] {
+    padding: 10px;
+    font-size: 18px;
+    width: 150px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    text-align: center;
+  }
+  button {
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #00796b;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+  button:hover {
+    background-color: #004d40;
+  }
+  #result {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  #score {
+    margin-top: 10px;
+    color: #555;
+  }
+  #next-btn {
+    margin-top: 15px;
+    background-color: #ff6f00;
+  }
+  #next-btn:hover {
+    background-color: #bf360c;
+  }
+  #back-chat {
+    margin-top: 30px;
+    padding: 12px 25px;
+    background-color: #ff6f00;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 0 4px 10px rgba(255, 111, 0, 0.6);
+    transition: background-color 0.3s ease;
+  }
+  #back-chat:hover {
+    background-color: #bf360c;
+  }
+</style>
+</head>
+<body>
+  <h1>🧮 لعبة العمليات الحسابية</h1>
+  <div class="question" id="question">تحميل السؤال...</div>
+
+  <input type="number" id="answerInput" placeholder="اكتب جوابك هنا" />
+  <button id="check-btn">تحقق</button>
+
+  <div id="result"></div>
+  <div id="score">النتيجة: 0</div>
+  <button id="next-btn" style="display:none;">السؤال التالي</button>
+
+  <button id="back-chat" title="العودة إلى الدردشة">⬅️ العودة للدردشة</button>
+
+<script>
+  const questionEl = document.getElementById('question');
+  const answerInput = document.getElementById('answerInput');
+  const checkBtn = document.getElementById('check-btn');
+  const resultEl = document.getElementById('result');
+  const scoreEl = document.getElementById('score');
+  const nextBtn = document.getElementById('next-btn');
+  const backChatBtn = document.getElementById('back-chat');
+
+  let currentAnswer = 0;
+  let score = 0;
+
+  function generateQuestion() {
+    answerInput.value = '';
+    resultEl.textContent = '';
+    nextBtn.style.display = 'none';
+    checkBtn.style.display = 'inline-block';
+
+    const num1 = Math.floor(Math.random() * 50) + 1;
+    const num2 = Math.floor(Math.random() * 50) + 1;
+    const operations = ['+', '-', '×', '÷'];
+    const op = operations[Math.floor(Math.random() * operations.length)];
+
+    let questionText = '';
+    switch (op) {
+      case '+':
+        currentAnswer = num1 + num2;
+        questionText = `${num1} + ${num2} = ؟`;
+        break;
+      case '-':
+        currentAnswer = num1 - num2;
+        questionText = `${num1} - ${num2} = ؟`;
+        break;
+      case '×':
+        currentAnswer = num1 * num2;
+        questionText = `${num1} × ${num2} = ؟`;
+        break;
+      case '÷':
+        // تأكد من قسمة صحيحة بدون كسور
+        currentAnswer = Math.floor(num1 / num2);
+        questionText = `${currentAnswer * num2} ÷ ${num2} = ؟`;
+        break;
+    }
+    questionEl.textContent = questionText;
+  }
+
+  checkBtn.addEventListener('click', () => {
+    const userAnswer = Number(answerInput.value);
+    if (answerInput.value.trim() === '') {
+      resultEl.textContent = '⚠️ الرجاء إدخال جواب!';
+      return;
+    }
+
+    if (userAnswer === currentAnswer) {
+      resultEl.textContent = '✅ إجابة صحيحة!';
+      score++;
+      scoreEl.textContent = `النتيجة: ${score}`;
+    } else {
+      resultEl.textContent = `❌ خطأ! الإجابة الصحيحة هي: ${currentAnswer}`;
+    }
+    checkBtn.style.display = 'none';
+    nextBtn.style.display = 'inline-block';
+  });
+
+  nextBtn.addEventListener('click', () => {
+    generateQuestion();
+  });
+
+  backChatBtn.addEventListener('click', () => {
+    window.location.href = '/chat';
+  });
+
+  // بدء اللعبة
+  generateQuestion();
+</script>
+</body>
+</html>
